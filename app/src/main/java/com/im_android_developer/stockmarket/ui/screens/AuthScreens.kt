@@ -559,7 +559,7 @@ private fun HomeScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(1f),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Color.White),
+                            border = androidx.compose.foundation.BorderStroke(2.dp, Color.White),
                             colors = CardDefaults.cardColors(containerColor = Color.Transparent),
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
@@ -568,16 +568,16 @@ private fun HomeScreen(
                                     contentDescription = "${stock.name} logo",
                                     modifier = Modifier
                                         .size(42.dp)
-                                        .clip(RoundedCornerShape(20.dp)),
+                                        .clip(RoundedCornerShape(80.dp)),
                                     contentScale = ContentScale.Crop,
                                 )
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(4.dp))
                                 Text(text = stock.name, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White)
                                 Text(text = stock.price, fontSize = 12.sp, color = Color.White)
                                 Text(
                                     text = stock.change,
                                     color = if (stock.change.startsWith("-")) Color(0xFFD32F2F) else Color(0xFF1B8A3A),
-                                    fontSize = 12.sp,
+                                    fontSize = 11.sp,
                                 )
                             }
                         }
