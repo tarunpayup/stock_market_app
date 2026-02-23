@@ -493,16 +493,19 @@ private fun HomeScreen(
             items(indexCards) { (title, value, change) ->
                 Card(
                     modifier = Modifier
-                        .width(240.dp)
-                        .height(110.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color.White),
+                        .width(190.dp)
+                        .height(90.dp),
+                    border = androidx.compose.foundation.BorderStroke(2.dp, Color.White),
                     colors = CardDefaults.cardColors(containerColor = Color.Transparent),
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text(text = title, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White)
-                        Spacer(modifier = Modifier.height(8.dp))
+                    Column(modifier = Modifier.padding(10.dp)) {
+                        Text(text = title,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.sp,
+                            color = Color.White)
+                        Spacer(modifier = Modifier.height(1.dp))
                         Text(text = value, fontSize = 12.sp, color = Color.White)
-                        Text(text = change, color = Color(0xFF1B8A3A), fontSize = 12.sp)
+                        Text(text = change, color = Color(0xFF1B8A3A), fontSize = 11.sp)
                     }
                 }
             }
