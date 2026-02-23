@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -78,45 +79,51 @@ fun StockMarketApp() {
         }
     }
 
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        when (screen) {
-            AuthScreen.Splash -> SplashScreen(modifier = Modifier.padding(innerPadding))
-            AuthScreen.Login -> LoginScreen(
-                modifier = Modifier.padding(innerPadding),
-                onLogin = { screen = AuthScreen.Otp },
-                onSignupClick = { screen = AuthScreen.Signup },
-                onForgotPasswordClick = { screen = AuthScreen.Forgot },
-            )
-            AuthScreen.Signup -> SignupScreen(
-                modifier = Modifier.padding(innerPadding),
-                onCreateAccount = { screen = AuthScreen.Otp },
-                onBackToLogin = { screen = AuthScreen.Login },
-            )
-            AuthScreen.Otp -> OtpVerificationScreen(
-                modifier = Modifier.padding(innerPadding),
-                onVerify = { screen = AuthScreen.Success },
-                onBackToLogin = { screen = AuthScreen.Login },
-            )
-            AuthScreen.Success -> SuccessScreen(
-                modifier = Modifier.padding(innerPadding),
-                onContinue = { screen = AuthScreen.Home },
-            )
-            AuthScreen.Forgot -> ForgotPasswordScreen(
-                modifier = Modifier.padding(innerPadding),
-                onSendLink = { screen = AuthScreen.Login },
-                onBackToLogin = { screen = AuthScreen.Login },
-            )
-            AuthScreen.Home -> HomeScreen(
-                modifier = Modifier.padding(innerPadding),
-            )
-            AuthScreen.MarketOverview -> MarketOverviewScreen(
-                modifier = Modifier.padding(innerPadding),
-                onBack = { screen = AuthScreen.Home },
-            )
-            AuthScreen.Watchlist -> WatchlistScreen(
-                modifier = Modifier.padding(innerPadding),
-                onBack = { screen = AuthScreen.Home },
-            )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF080E59)),
+    ) {
+        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            when (screen) {
+                AuthScreen.Splash -> SplashScreen(modifier = Modifier.padding(innerPadding))
+                AuthScreen.Login -> LoginScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    onLogin = { screen = AuthScreen.Otp },
+                    onSignupClick = { screen = AuthScreen.Signup },
+                    onForgotPasswordClick = { screen = AuthScreen.Forgot },
+                )
+                AuthScreen.Signup -> SignupScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    onCreateAccount = { screen = AuthScreen.Otp },
+                    onBackToLogin = { screen = AuthScreen.Login },
+                )
+                AuthScreen.Otp -> OtpVerificationScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    onVerify = { screen = AuthScreen.Success },
+                    onBackToLogin = { screen = AuthScreen.Login },
+                )
+                AuthScreen.Success -> SuccessScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    onContinue = { screen = AuthScreen.Home },
+                )
+                AuthScreen.Forgot -> ForgotPasswordScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    onSendLink = { screen = AuthScreen.Login },
+                    onBackToLogin = { screen = AuthScreen.Login },
+                )
+                AuthScreen.Home -> HomeScreen(
+                    modifier = Modifier.padding(innerPadding),
+                )
+                AuthScreen.MarketOverview -> MarketOverviewScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    onBack = { screen = AuthScreen.Home },
+                )
+                AuthScreen.Watchlist -> WatchlistScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    onBack = { screen = AuthScreen.Home },
+                )
+            }
         }
     }
 }
@@ -436,6 +443,18 @@ private fun HomeScreen(
     val exploreTabs = listOf("Explore", "Holdings", "Positions", "Orders")
     var selectedTab by rememberSaveable { mutableStateOf("Explore") }
     val mostTraded = listOf(
+        StockCard(R.drawable.ic_stock_logo, "Reliance", "Rs. 2,734.40", "+12.40 (0.46%)"),
+        StockCard(R.drawable.ic_stock_logo, "TCS", "Rs. 4,152.10", "+18.35 (0.44%)"),
+        StockCard(R.drawable.ic_stock_logo, "Infosys", "Rs. 1,682.55", "-9.20 (0.54%)"),
+        StockCard(R.drawable.ic_stock_logo, "HDFC Bank", "Rs. 1,512.35", "+6.10 (0.40%)"),
+        StockCard(R.drawable.ic_stock_logo, "ICICI Bank", "Rs. 1,098.20", "+5.25 (0.48%)"),
+        StockCard(R.drawable.ic_stock_logo, "ITC", "Rs. 455.60", "+2.05 (0.45%)"),
+        StockCard(R.drawable.ic_stock_logo, "SBI", "Rs. 758.15", "+4.80 (0.64%)"),
+        StockCard(R.drawable.ic_stock_logo, "L&T", "Rs. 3,482.00", "+22.75 (0.66%)"),
+        StockCard(R.drawable.ic_stock_logo, "Axis Bank", "Rs. 1,090.75", "-3.10 (0.28%)"),
+        StockCard(R.drawable.ic_stock_logo, "Bharti Airtel", "Rs. 1,282.45", "+7.60 (0.60%)"),
+    )
+    val holdingsList = listOf(
         StockCard(R.drawable.ic_stock_logo, "RELIANCE", "Rs. 2,734.40", "+12.40 (0.46%)"),
         StockCard(R.drawable.ic_stock_logo, "TCS", "Rs. 4,152.10", "+18.35 (0.44%)"),
         StockCard(R.drawable.ic_stock_logo, "INFY", "Rs. 1,682.55", "-9.20 (0.54%)"),
@@ -446,6 +465,16 @@ private fun HomeScreen(
         StockCard(R.drawable.ic_stock_logo, "LT", "Rs. 3,482.00", "+22.75 (0.66%)"),
         StockCard(R.drawable.ic_stock_logo, "AXISBANK", "Rs. 1,090.75", "-3.10 (0.28%)"),
         StockCard(R.drawable.ic_stock_logo, "BHARTIARTL", "Rs. 1,282.45", "+7.60 (0.60%)"),
+        StockCard(R.drawable.ic_stock_logo, "MARUTI", "Rs. 11,120.50", "+64.00 (0.58%)"),
+        StockCard(R.drawable.ic_stock_logo, "ADANIPORTS", "Rs. 1,238.30", "-12.40 (0.99%)"),
+        StockCard(R.drawable.ic_stock_logo, "KOTAKBANK", "Rs. 1,742.60", "+9.10 (0.52%)"),
+        StockCard(R.drawable.ic_stock_logo, "SUNPHARMA", "Rs. 1,438.90", "-6.80 (0.47%)"),
+        StockCard(R.drawable.ic_stock_logo, "ULTRACEMCO", "Rs. 10,120.75", "+44.25 (0.44%)"),
+        StockCard(R.drawable.ic_stock_logo, "WIPRO", "Rs. 512.35", "-2.65 (0.51%)"),
+        StockCard(R.drawable.ic_stock_logo, "TATAMOTORS", "Rs. 982.70", "+7.90 (0.81%)"),
+        StockCard(R.drawable.ic_stock_logo, "NTPC", "Rs. 338.20", "+1.80 (0.53%)"),
+        StockCard(R.drawable.ic_stock_logo, "POWERGRID", "Rs. 298.45", "-1.35 (0.45%)"),
+        StockCard(R.drawable.ic_stock_logo, "ONGC", "Rs. 274.10", "+2.20 (0.81%)"),
     )
 
     Column(
@@ -463,14 +492,17 @@ private fun HomeScreen(
         ) {
             items(indexCards) { (title, value, change) ->
                 Card(
-                    modifier = Modifier.width(260.dp),
-                    colors = CardDefaults.cardColors(),
+                    modifier = Modifier
+                        .width(240.dp)
+                        .height(110.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color.White),
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(text = title, fontWeight = FontWeight.SemiBold)
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text(text = title, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(text = value)
-                        Text(text = change, color = Color(0xFF1B8A3A))
+                        Text(text = value, fontSize = 12.sp, color = Color.White)
+                        Text(text = change, color = Color(0xFF1B8A3A), fontSize = 12.sp)
                     }
                 }
             }
@@ -524,23 +556,25 @@ private fun HomeScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(1f),
-                            colors = CardDefaults.cardColors(),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color.White),
+                            colors = CardDefaults.cardColors(containerColor = Color.Transparent),
                         ) {
-                            Column(modifier = Modifier.padding(12.dp)) {
+                            Column(modifier = Modifier.padding(10.dp)) {
                                 Image(
                                     painter = painterResource(id = stock.logoRes),
                                     contentDescription = "${stock.name} logo",
                                     modifier = Modifier
-                                        .size(48.dp)
+                                        .size(42.dp)
                                         .clip(RoundedCornerShape(20.dp)),
                                     contentScale = ContentScale.Crop,
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
-                                Text(text = stock.name, fontWeight = FontWeight.SemiBold)
-                                Text(text = stock.price)
+                                Text(text = stock.name, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White)
+                                Text(text = stock.price, fontSize = 12.sp, color = Color.White)
                                 Text(
                                     text = stock.change,
                                     color = if (stock.change.startsWith("-")) Color(0xFFD32F2F) else Color(0xFF1B8A3A),
+                                    fontSize = 12.sp,
                                 )
                             }
                         }
@@ -548,50 +582,109 @@ private fun HomeScreen(
                 }
             }
             "Holdings" -> {
-                Spacer(modifier = Modifier.height(12.dp))
-                Card(
+                LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(200.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF424242)),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF1C1C1C)),
+                        .weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 12.dp),
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = "HOLDINGS (5)",
-                            color = Color(0xFF9E9E9E),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Text(
-                            text = "Rs. 2,48,300",
-                            color = Color.White,
-                            fontSize = 28.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        HorizontalDivider(color = Color(0xFF2E2E2E))
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                    item { Spacer(modifier = Modifier.height(12.dp)) }
+                    item {
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(200.dp),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF424242)),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFF1C1C1C)),
                         ) {
-                            Text(
-                                text = "1D returns",
-                                color = Color(0xFF9E9E9E),
-                                fontSize = 12.sp
-
-                            )
-                            Text(text = "Rs. 43234.22 (44.7%)", color = Color.White,fontSize = 12.sp)
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                Text(
+                                    text = "HOLDINGS (5)",
+                                    color = Color(0xFF9E9E9E),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Text(
+                                    text = "Rs. 2,48,300",
+                                    color = Color.White,
+                                    fontSize = 28.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                                Spacer(modifier = Modifier.height(16.dp))
+                                HorizontalDivider(color = Color(0xFF2E2E2E))
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    Text(
+                                        text = "1D returns",
+                                        color = Color(0xFF9E9E9E),
+                                        fontSize = 12.sp,
+                                    )
+                                    Text(text = "Rs. 43234.22 (44.7%)", color = Color.White, fontSize = 12.sp)
+                                }
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    Text(text = "Total Returns", color = Color(0xFF9E9E9E), fontSize = 12.sp)
+                                    Text(text = "Rs. 1,23,456.78 (12.3%)", color = Color.White, fontSize = 12.sp)
+                                }
+                            }
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Row(
+                    }
+                    item { Spacer(modifier = Modifier.height(8.dp)) }
+                    item {
+                        Text(
+                            text = "My Holdings",
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            fontSize = 16.sp,
+                        )
+                    }
+                    item { Spacer(modifier = Modifier.height(8.dp)) }
+
+                    items(holdingsList) { stock ->
+                        Card(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFF1C1C1C)),
                         ) {
-                            Text(text = "Total Returns", color = Color(0xFF9E9E9E),fontSize = 12.sp)
-                            Text(text = "Rs. 1,23,456.78 (12.3%)", color = Color.White,fontSize = 12.sp)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Image(
+                                    painter = painterResource(id = stock.logoRes),
+                                    contentDescription = "${stock.name} logo",
+                                    modifier = Modifier
+                                        .size(44.dp)
+                                        .clip(RoundedCornerShape(12.dp)),
+                                    contentScale = ContentScale.Crop,
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stock.name,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 16.sp,
+                                    )
+                                }
+                                Column(horizontalAlignment = Alignment.End) {
+                                    Text(text = stock.price, color = Color.White, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        text = stock.change,
+                                        color = if (stock.change.startsWith("-")) Color(0xFFD32F2F) else Color(0xFF1B8A3A),
+                                        fontSize = 12.sp,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
